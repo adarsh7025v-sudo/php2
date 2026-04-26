@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHP Lab – Complete Guide (Exp 3–8)</title>
+<style>
+  :root {
+    --primary: #4f46e5;
+    --php: #7c3aed;
+    --html: #dc2626;
+    --css: #2563eb;
+    --js: #d97706;
+    --green: #059669;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  /* NAV */
+  nav { background: linear-gradient(135deg, #1e1b4b, #312e81); color: white; padding: 16px 24px; position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  nav h1 { font-size: 18px; font-weight: 800; }
+  nav p { font-size: 12px; opacity: 0.75; }
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 12px; background: rgba(255,255,255,0.12); padding: 4px 10px; border-radius: 20px; }
+  .nav-links a:hover { background: rgba(255,255,255,0.25); }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+
+  /* SECTIONS */
+  section { margin-bottom: 40px; }
+  .section-title { font-size: 22px; font-weight: 800; color: var(--text); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+  .section-sub { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+
+  /* BADGE */
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  .badge-html { background: #fee2e2; color: var(--html); }
+  .badge-css  { background: #dbeafe; color: var(--css); }
+  .badge-js   { background: #fef3c7; color: var(--js); }
+  .badge-php  { background: #ede9fe; color: var(--php); }
+
+  /* CARDS */
+  .card { background: var(--card); border-radius: 14px; border: 1.5px solid var(--border); padding: 20px 22px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+  .card-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+
+  /* CODE BLOCKS */
+  pre { background: var(--code-bg); color: var(--code-text); border-radius: 10px; padding: 16px 18px; font-size: 13px; line-height: 1.7; overflow-x: auto; white-space: pre-wrap; word-break: break-word; margin-top: 10px; font-family: 'Cascadia Code', 'Fira Code', monospace; }
+  code { font-family: 'Cascadia Code', 'Fira Code', monospace; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 13px; color: #7c3aed; }
+  .comment { color: #6b7280; }
+  .keyword { color: #a78bfa; }
+  .string  { color: #6ee7b7; }
+  .fn      { color: #93c5fd; }
+
+  /* HIGHLIGHT BOX */
+  .highlight { border-left: 4px solid var(--primary); background: #eef2ff; border-radius: 0 10px 10px 0; padding: 12px 16px; margin: 12px 0; font-size: 14px; }
+  .highlight.red   { border-color: var(--html); background: #fef2f2; }
+  .highlight.amber { border-color: var(--js); background: #fffbeb; }
+  .highlight.green { border-color: var(--green); background: #ecfdf5; }
+  .highlight.purple{ border-color: var(--php); background: #f5f3ff; }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+  th { background: #f1f5f9; padding: 10px 12px; text-align: left; font-weight: 700; border: 1px solid var(--border); }
+  td { padding: 9px 12px; border: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) { background: #fafafa; }
+
+  /* EXP HEADER */
+  .exp-header { border-radius: 12px; padding: 18px 22px; color: white; margin-bottom: 18px; }
+  .exp-header h2 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .exp-header p  { font-size: 13.5px; opacity: 0.9; }
+
+  /* STEP */
+  .step { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 12px; }
+  .step-num { background: var(--primary); color: white; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+  .step-content { flex: 1; font-size: 14px; }
+  .step-content strong { display: block; margin-bottom: 2px; }
+
+  /* TIP BOX */
+  .tips { display: grid; gap: 8px; margin-top: 10px; }
+  .tip { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 9px 12px; font-size: 13.5px; display: flex; gap: 8px; }
+  .tip::before { content: "💡"; flex-shrink: 0; }
+
+  /* SEPARATOR */
+  hr { border: none; border-top: 2px dashed var(--border); margin: 36px 0; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    nav { flex-direction: column; }
+    .nav-links { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div>
+    <h1>📚 PHP Lab Guide — Exp 3 to 8</h1>
+    <p>For someone starting from scratch. Read top to bottom.</p>
+  </div>
+  <div class="nav-links">
+    <a href="#html-basics">HTML</a>
+    <a href="#css-basics">CSS</a>
+    <a href="#js-basics">JS</a>
+    <a href="#php-basics">PHP</a>
+    <a href="#exp3">Exp 3</a>
+    <a href="#exp4">Exp 4</a>
+    <a href="#exp5">Exp 5</a>
+    <a href="#exp6">Exp 6</a>
+    <a href="#exp7">Exp 7</a>
+    <a href="#exp8">Exp 8</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- ═══════════════════════════════ HTML ═══════════════════════════════ -->
+  <section id="html-basics">
+    <div class="section-title"><span class="badge badge-html">HTML</span> The Skeleton</div>
+    <div class="section-sub">HTML is the structure — it tells the browser WHAT is on the page (text, inputs, buttons, tables).</div>
+
+    <div class="card">
+      <div class="card-title">How HTML works</div>
+      <p style="font-size:14px">Every HTML "thing" is a <strong>tag</strong>. Tags come in pairs — an opening tag and a closing tag. The content goes between them.</p>
+      <pre><span class="comment">&lt;!-- This is a comment. It doesn't show on the page. --&gt;</span>
+
+<span class="keyword">&lt;tagname&gt;</span>content goes here<span class="keyword">&lt;/tagname&gt;</span>
+
+<span class="comment">&lt;!-- Real examples: --&gt;</span>
+<span class="keyword">&lt;p&gt;</span>This is a paragraph.<span class="keyword">&lt;/p&gt;</span>
+<span class="keyword">&lt;h1&gt;</span>This is a big heading<span class="keyword">&lt;/h1&gt;</span>
+<span class="keyword">&lt;b&gt;</span>This is bold text<span class="keyword">&lt;/b&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">The skeleton every HTML file needs</div>
+      <pre><span class="keyword">&lt;!DOCTYPE html&gt;</span>          <span class="comment">&lt;!-- tells browser "this is HTML5" --&gt;</span>
+<span class="keyword">&lt;html&gt;</span>
+  <span class="keyword">&lt;head&gt;</span>                   <span class="comment">&lt;!-- invisible settings area --&gt;</span>
+    <span class="keyword">&lt;title&gt;</span>My Page<span class="keyword">&lt;/title&gt;</span>  <span class="comment">&lt;!-- text shown in browser tab --&gt;</span>
+  <span class="keyword">&lt;/head&gt;</span>
+  <span class="keyword">&lt;body&gt;</span>                   <span class="comment">&lt;!-- everything visible goes HERE --&gt;</span>
+    <span class="keyword">&lt;h1&gt;</span>Hello World!<span class="keyword">&lt;/h1&gt;</span>
+    <span class="keyword">&lt;p&gt;</span>My first page.<span class="keyword">&lt;/p&gt;</span>
+  <span class="keyword">&lt;/body&gt;</span>
+<span class="keyword">&lt;/html&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Tags used in your lab experiments</div>
+      <table>
+        <tr><th>Tag</th><th>What it does</th><th>Example</th></tr>
+        <tr><td><code>&lt;form&gt;</code></td><td>Creates a form that can send data to PHP</td><td><code>&lt;form action="page.php" method="post"&gt;</code></td></tr>
+        <tr><td><code>&lt;input&gt;</code></td><td>A text box, radio button, checkbox, etc.</td><td><code>&lt;input type="text" name="username"&gt;</code></td></tr>
+        <tr><td><code>&lt;select&gt;</code></td><td>A dropdown menu</td><td><code>&lt;select name="country"&gt;</code></td></tr>
+        <tr><td><code>&lt;option&gt;</code></td><td>One item inside a dropdown</td><td><code>&lt;option value="IN"&gt;India&lt;/option&gt;</code></td></tr>
+        <tr><td><code>&lt;textarea&gt;</code></td><td>A big multi-line text box</td><td><code>&lt;textarea name="address"&gt;&lt;/textarea&gt;</code></td></tr>
+        <tr><td><code>&lt;table&gt;</code></td><td>A table (used to show data neatly)</td><td><code>&lt;table border="1"&gt;</code></td></tr>
+        <tr><td><code>&lt;tr&gt;</code></td><td>A row inside a table</td><td><code>&lt;tr&gt;&lt;td&gt;Cell&lt;/td&gt;&lt;/tr&gt;</code></td></tr>
+        <tr><td><code>&lt;th&gt;</code></td><td>A header cell (bold, centered)</td><td><code>&lt;th&gt;Name&lt;/th&gt;</code></td></tr>
+        <tr><td><code>&lt;td&gt;</code></td><td>A regular table cell</td><td><code>&lt;td&gt;John&lt;/td&gt;</code></td></tr>
+        <tr><td><code>&lt;a&gt;</code></td><td>A clickable link</td><td><code>&lt;a href="menu.html"&gt;Go Home&lt;/a&gt;</code></td></tr>
+        <tr><td><code>&lt;span&gt;</code></td><td>Inline container — used to style/show error text</td><td><code>&lt;span class="error"&gt;Required!&lt;/span&gt;</code></td></tr>
+        <tr><td><code>&lt;br&gt;</code></td><td>Line break (no closing tag)</td><td><code>&lt;br&gt;</code></td></tr>
+        <tr><td><code>&lt;center&gt;</code></td><td>Centers content</td><td><code>&lt;center&gt;...&lt;/center&gt;</code></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Forms — the most important part</div>
+      <p style="font-size:14px;margin-bottom:10px">Forms collect data from the user and send it to a PHP file. Two key attributes:</p>
+      <div class="highlight red"><strong>action="filename.php"</strong> — tells the form WHERE to send data (which PHP file handles it).<br>
+      <strong>action=""</strong> — sends data to the SAME page (used in Exp 3 for self-validation).</div>
+      <div class="highlight amber"><strong>method="post"</strong> — data is sent hidden (secure, not visible in URL).<br>
+      <strong>method="get"</strong> — data is added to the URL: <code>page.php?name=John&age=20</code></div>
+      <pre><span class="keyword">&lt;form</span> action=<span class="string">"process.php"</span> method=<span class="string">"post"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;input</span> type=<span class="string">"text"</span> name=<span class="string">"username"</span> placeholder=<span class="string">"Enter name"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;input</span> type=<span class="string">"submit"</span> name=<span class="string">"submit"</span> value=<span class="string">"Send"</span><span class="keyword">&gt;</span>
+<span class="keyword">&lt;/form&gt;</span>
+
+<span class="comment">&lt;!-- name="username" is how PHP will identify this field: $_POST['username'] --&gt;</span></pre>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ═══════════════════════════════ CSS ═══════════════════════════════ -->
+  <section id="css-basics">
+    <div class="section-title"><span class="badge badge-css">CSS</span> The Skin</div>
+    <div class="section-sub">CSS controls HOW things look — colors, sizes, spacing, fonts.</div>
+
+    <div class="card">
+      <div class="card-title">Where to write CSS</div>
+      <pre><span class="comment">&lt;!-- Inside &lt;head&gt; using a &lt;style&gt; tag --&gt;</span>
+<span class="keyword">&lt;head&gt;</span>
+  <span class="keyword">&lt;style&gt;</span>
+    <span class="fn">h1</span> {
+      <span class="string">color</span>: red;
+      <span class="string">font-size</span>: 32px;
+    }
+    <span class="fn">p</span> {
+      <span class="string">color</span>: gray;
+    }
+  <span class="keyword">&lt;/style&gt;</span>
+<span class="keyword">&lt;/head&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">CSS used in your lab files</div>
+      <table>
+        <tr><th>CSS Property</th><th>What it does</th><th>Example</th></tr>
+        <tr><td><code>color</code></td><td>Text color</td><td><code>color: #FF0000;</code></td></tr>
+        <tr><td><code>background-color</code></td><td>Background color of an element</td><td><code>background-color: #FCAF50;</code></td></tr>
+        <tr><td><code>padding</code></td><td>Space INSIDE the element (between content and border)</td><td><code>padding: 12px;</code></td></tr>
+        <tr><td><code>margin</code></td><td>Space OUTSIDE the element (pushes things away)</td><td><code>margin: 20px;</code></td></tr>
+        <tr><td><code>width</code></td><td>Sets how wide something is</td><td><code>width: 50%;</code></td></tr>
+        <tr><td><code>cursor: pointer</code></td><td>Makes cursor turn to a hand (clickable feel)</td><td><code>cursor: pointer;</code></td></tr>
+        <tr><td><code>border-radius</code></td><td>Rounds the corners of a box</td><td><code>border-radius: 5px;</code></td></tr>
+        <tr><td><code>text-decoration: none</code></td><td>Removes underline from links</td><td><code>text-decoration: none;</code></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Selectors — targeting specific elements</div>
+      <pre><span class="comment">/* targets ALL &lt;p&gt; tags */</span>
+<span class="fn">p</span> { color: blue; }
+
+<span class="comment">/* targets elements with class="error" */</span>
+<span class="fn">.error</span> { color: red; }
+
+<span class="comment">/* every even row in a table */</span>
+<span class="fn">tr:nth-child(even)</span> { background-color: #f2f2f2; }
+
+<span class="comment">/* th is a table header cell */</span>
+<span class="fn">th</span> { background-color: orange; color: white; }</pre>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ═══════════════════════════════ JS ═══════════════════════════════ -->
+  <section id="js-basics">
+    <div class="section-title"><span class="badge badge-js">JavaScript</span> The Brain (client-side)</div>
+    <div class="section-sub">JS runs IN THE BROWSER and makes pages interactive. Your lab files use very little JS — mostly styling. But good to know the basics.</div>
+
+    <div class="card">
+      <div class="card-title">Basics of JavaScript</div>
+      <pre><span class="comment">// Variables — store data</span>
+<span class="keyword">let</span> name = <span class="string">"John"</span>;
+<span class="keyword">let</span> age  = 20;
+
+<span class="comment">// Print to browser console (press F12 → Console)</span>
+console.log(<span class="string">"Hello"</span>, name);
+
+<span class="comment">// If / else</span>
+<span class="keyword">if</span> (age &gt; 18) {
+  console.log(<span class="string">"Adult"</span>);
+} <span class="keyword">else</span> {
+  console.log(<span class="string">"Minor"</span>);
+}
+
+<span class="comment">// Function — reusable block of code</span>
+<span class="keyword">function</span> <span class="fn">greet</span>(person) {
+  <span class="keyword">return</span> <span class="string">"Hello, "</span> + person;
+}
+console.log(<span class="fn">greet</span>(<span class="string">"John"</span>)); <span class="comment">// Hello, John</span></pre>
+    </div>
+
+    <div class="highlight amber">
+      <strong>JS vs PHP — the big difference:</strong><br>
+      JS runs in the <strong>browser</strong> (client-side). It can change what you see instantly without reloading.<br>
+      PHP runs on the <strong>server</strong> (server-side). It generates HTML and sends it to the browser.
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ═══════════════════════════════ PHP BASICS ═══════════════════════════════ -->
+  <section id="php-basics">
+    <div class="section-title"><span class="badge badge-php">PHP</span> The Engine — Start Here</div>
+    <div class="section-sub">PHP runs on the server and generates HTML. This is what your entire lab is about.</div>
+
+    <div class="card">
+      <div class="card-title">1. PHP tags — how PHP code is written</div>
+      <p style="font-size:14px;margin-bottom:10px">PHP code lives inside <code>&lt;?php ... ?&gt;</code> tags. It can be mixed with HTML.</p>
+      <pre><span class="keyword">&lt;?php</span>
+  <span class="comment">// This is PHP code</span>
+  echo <span class="string">"Hello World"</span>;   <span class="comment">// echo = print to browser</span>
+<span class="keyword">?&gt;</span>
+
+<span class="comment">&lt;!-- You can mix PHP inside HTML like this: --&gt;</span>
+<span class="keyword">&lt;p&gt;</span>Your name is: <span class="keyword">&lt;?php</span> echo $name; <span class="keyword">?&gt;&lt;/p&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">2. Variables in PHP</div>
+      <pre><span class="comment">// ALL variables start with $ sign</span>
+$name   = <span class="string">"John"</span>;     <span class="comment">// string (text)</span>
+$age    = 20;          <span class="comment">// integer (number)</span>
+$price  = 3.50;        <span class="comment">// float (decimal)</span>
+$active = true;        <span class="comment">// boolean (true/false)</span>
+
+<span class="comment">// Concatenate (join) strings with a DOT</span>
+$greeting = <span class="string">"Hello, "</span> . $name;   <span class="comment">// "Hello, John"</span>
+echo $greeting;</pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">3. Superglobals — the most important PHP concept for your lab</div>
+      <div class="highlight purple">These are special arrays that PHP automatically creates. You'll use them in EVERY experiment.</div>
+      <table>
+        <tr><th>Superglobal</th><th>What it holds</th><th>How to use</th></tr>
+        <tr><td><code>$_POST</code></td><td>Data from an HTML form using <code>method="post"</code></td><td><code>$_POST['fieldname']</code></td></tr>
+        <tr><td><code>$_GET</code></td><td>Data from URL or form using <code>method="get"</code></td><td><code>$_GET['fieldname']</code></td></tr>
+        <tr><td><code>$_SESSION</code></td><td>Data stored on the server for one user's session</td><td><code>$_SESSION['key']</code></td></tr>
+      </table>
+      <pre style="margin-top:12px"><span class="comment">// If HTML form has: &lt;input type="text" name="username"&gt;</span>
+<span class="comment">// Then in PHP (after form submit):</span>
+$username = $_POST[<span class="string">'username'</span>];   <span class="comment">// gets what user typed</span>
+echo $username;</pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">4. if / else if / else</div>
+      <pre><span class="keyword">if</span> ($age &lt; 18) {
+  echo <span class="string">"Too young"</span>;
+} <span class="keyword">else if</span> ($age == 18) {
+  echo <span class="string">"Just 18"</span>;
+} <span class="keyword">else</span> {
+  echo <span class="string">"Adult"</span>;
+}</pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">5. isset() and empty() — used constantly in your lab</div>
+      <pre><span class="comment">// isset() — checks if a variable EXISTS and is not null</span>
+<span class="keyword">if</span> (<span class="fn">isset</span>($_POST[<span class="string">'submit'</span>])) {
+  echo <span class="string">"Form was submitted!"</span>;
+}
+
+<span class="comment">// empty() — checks if a field is blank/zero/null</span>
+<span class="keyword">if</span> (<span class="fn">empty</span>($_POST[<span class="string">'name'</span>])) {
+  echo <span class="string">"Name is required!"</span>;
+}</pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">6. echo — printing output</div>
+      <pre>echo <span class="string">"Hello"</span>;                       <span class="comment">// prints text</span>
+echo <span class="string">"My name is "</span> . $name;        <span class="comment">// prints text + variable</span>
+echo <span class="string">"&lt;p&gt;This is a paragraph&lt;/p&gt;"</span>;  <span class="comment">// can print HTML too</span>
+echo $age + 10;                    <span class="comment">// prints a number</span></pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">7. preg_match() — pattern matching (used in Exp 3)</div>
+      <pre><span class="comment">// Checks if a string matches a pattern (regex)</span>
+<span class="comment">// Returns 1 (true) if match, 0 (false) if no match</span>
+
+<span class="keyword">if</span> (!<span class="fn">preg_match</span>(<span class="string">"/^[a-zA-Z ]*$/"</span>, $name)) {
+  echo <span class="string">"Only letters allowed"</span>;
+}
+
+<span class="comment">// Pattern explanation:
+//  /   /  = pattern delimiters
+//  ^      = start of string
+//  [a-zA-Z ] = a-z, A-Z, or space
+//  *      = zero or more of the above
+//  $      = end of string</span>
+
+<span class="keyword">if</span> (!<span class="fn">preg_match</span>(<span class="string">"/^[0-9]*$/"</span>, $phone)) {
+  echo <span class="string">"Only numbers allowed"</span>;
+}</pre>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ═══════════════════════════════ EXP 3 ═══════════════════════════════ -->
+  <section id="exp3">
+    <div class="exp-header" style="background: linear-gradient(135deg,#4f46e5,#6366f1)">
+      <h2>✅ Exp 3 — PHP Form Validation</h2>
+      <p>Build a registration form. PHP validates inputs and shows errors without refreshing the page.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🧠 The Big Idea</div>
+      <p style="font-size:14px">The HTML form and the PHP validation are in the <strong>same file</strong>. When you hit Submit, the page reloads itself, PHP checks the inputs, and shows red error messages next to empty/wrong fields. If all ok, it accepts the data.</p>
+      <div class="highlight"><code>action=""</code> → submits the form to the same page | <code>isset($_POST['submit'])</code> → detects if form was submitted</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Full Program (simplified & commented)</div>
+      <pre><span class="keyword">&lt;?php</span>
+<span class="comment">// STEP 1: Initialize error messages and values as empty</span>
+$nameErr = $addressErr = $contactErr = $genderErr = $nationalityErr = <span class="string">""</span>;
+$name = $address = $contact = $gender = $nationality = <span class="string">""</span>;
+
+<span class="comment">// STEP 2: Only run validation if Submit button was clicked</span>
+<span class="keyword">if</span> (<span class="fn">isset</span>($_POST[<span class="string">'submit'</span>])) {
+
+  <span class="comment">// Validate First Name</span>
+  <span class="keyword">if</span> (<span class="fn">empty</span>($_POST[<span class="string">"firstname"</span>])) {
+    $nameErr = <span class="string">"First Name is required"</span>;
+  } <span class="keyword">else</span> {
+    $name = <span class="fn">trim</span>($_POST[<span class="string">'firstname'</span>]);  <span class="comment">// remove extra spaces</span>
+    <span class="keyword">if</span> (!<span class="fn">preg_match</span>(<span class="string">"/^[a-zA-Z ]*$/"</span>, $name)) {
+      $nameErr = <span class="string">"Only letters allowed"</span>;
+    }
+  }
+
+  <span class="comment">// Validate Address</span>
+  <span class="keyword">if</span> (<span class="fn">empty</span>($_POST[<span class="string">"address"</span>])) {
+    $addressErr = <span class="string">"Address is required"</span>;
+  } <span class="keyword">else</span> {
+    $address = $_POST[<span class="string">'address'</span>];
+  }
+
+  <span class="comment">// Validate Contact (numbers only)</span>
+  <span class="keyword">if</span> (<span class="fn">empty</span>($_POST[<span class="string">"contact"</span>])) {
+    $contactErr = <span class="string">"Contact is required"</span>;
+  } <span class="keyword">else</span> {
+    $contact = $_POST[<span class="string">'contact'</span>];
+    <span class="keyword">if</span> (!<span class="fn">preg_match</span>(<span class="string">"/^[0-9]*$/"</span>, $contact)) {
+      $contactErr = <span class="string">"Only numbers allowed"</span>;
+    }
+  }
+
+  <span class="comment">// Validate Gender (radio button)</span>
+  <span class="keyword">if</span> (<span class="fn">empty</span>($_POST[<span class="string">"gender"</span>])) {
+    $genderErr = <span class="string">"Select a gender"</span>;
+  } <span class="keyword">else</span> {
+    $gender = $_POST[<span class="string">'gender'</span>];
+  }
+
+  <span class="comment">// Validate Nationality (dropdown)</span>
+  <span class="keyword">if</span> ($_POST[<span class="string">"nationality"</span>] == <span class="string">"Select"</span>) {
+    $nationalityErr = <span class="string">"Select nationality"</span>;
+  } <span class="keyword">else</span> {
+    $nationality = $_POST[<span class="string">'nationality'</span>];
+  }
+}
+<span class="keyword">?&gt;</span>
+
+<span class="comment">&lt;!-- HTML FORM --&gt;</span>
+<span class="keyword">&lt;!DOCTYPE html&gt;</span>
+<span class="keyword">&lt;html&gt;&lt;head&gt;</span>
+<span class="keyword">&lt;style&gt;</span> .error { color: #FF0000; } <span class="keyword">&lt;/style&gt;</span>
+<span class="keyword">&lt;/head&gt;&lt;body&gt;</span>
+
+<span class="keyword">&lt;h1&gt;</span>Registration Form<span class="keyword">&lt;/h1&gt;</span>
+
+<span class="comment">&lt;!-- action="" = submit to same page --&gt;</span>
+<span class="keyword">&lt;form</span> method=<span class="string">"post"</span> action=<span class="string">""</span><span class="keyword">&gt;</span>
+<span class="keyword">&lt;table&gt;</span>
+
+  <span class="comment">&lt;!-- First Name Row --&gt;</span>
+  <span class="keyword">&lt;tr&gt;</span>
+    <span class="keyword">&lt;td&gt;</span>First Name<span class="keyword">&lt;/td&gt;</span>
+    <span class="keyword">&lt;td&gt;</span>
+      <span class="comment">&lt;!-- value shows old input back after error --&gt;</span>
+      <span class="keyword">&lt;input</span> type=<span class="string">"text"</span> name=<span class="string">"firstname"</span> value=<span class="string">"&lt;?php echo $name; ?&gt;"</span><span class="keyword">&gt;</span>
+      <span class="comment">&lt;!-- shows error if $nameErr is not empty --&gt;</span>
+      <span class="keyword">&lt;span</span> class=<span class="string">"error"</span><span class="keyword">&gt;</span> * <span class="keyword">&lt;?php</span> echo $nameErr; <span class="keyword">?&gt;&lt;/span&gt;</span>
+    <span class="keyword">&lt;/td&gt;</span>
+  <span class="keyword">&lt;/tr&gt;</span>
+
+  <span class="comment">&lt;!-- Gender (radio buttons) --&gt;</span>
+  <span class="keyword">&lt;tr&gt;&lt;td&gt;</span>Gender<span class="keyword">&lt;/td&gt;&lt;td&gt;</span>
+    <span class="keyword">&lt;input</span> type=<span class="string">"radio"</span> name=<span class="string">"gender"</span> value=<span class="string">"male"</span><span class="keyword">&gt;</span> Male
+    <span class="keyword">&lt;input</span> type=<span class="string">"radio"</span> name=<span class="string">"gender"</span> value=<span class="string">"female"</span><span class="keyword">&gt;</span> Female
+    <span class="keyword">&lt;span</span> class=<span class="string">"error"</span><span class="keyword">&gt;&lt;?php</span> echo $genderErr; <span class="keyword">?&gt;&lt;/span&gt;</span>
+  <span class="keyword">&lt;/td&gt;&lt;/tr&gt;</span>
+
+  <span class="comment">&lt;!-- Nationality (dropdown) --&gt;</span>
+  <span class="keyword">&lt;tr&gt;&lt;td&gt;</span>Nationality<span class="keyword">&lt;/td&gt;&lt;td&gt;</span>
+    <span class="keyword">&lt;select</span> name=<span class="string">"nationality"</span><span class="keyword">&gt;</span>
+      <span class="keyword">&lt;option</span> value=<span class="string">"Select"</span><span class="keyword">&gt;</span>-Select-<span class="keyword">&lt;/option&gt;</span>
+      <span class="keyword">&lt;option</span> value=<span class="string">"Indian"</span><span class="keyword">&gt;</span>Indian<span class="keyword">&lt;/option&gt;</span>
+    <span class="keyword">&lt;/select&gt;</span>
+    <span class="keyword">&lt;span</span> class=<span class="string">"error"</span><span class="keyword">&gt;&lt;?php</span> echo $nationalityErr; <span class="keyword">?&gt;&lt;/span&gt;</span>
+  <span class="keyword">&lt;/td&gt;&lt;/tr&gt;</span>
+
+  <span class="comment">&lt;!-- Submit --&gt;</span>
+  <span class="keyword">&lt;tr&gt;&lt;td&gt;</span>
+    <span class="keyword">&lt;input</span> type=<span class="string">"submit"</span> name=<span class="string">"submit"</span> value=<span class="string">"Submit Form"</span><span class="keyword">&gt;</span>
+    <span class="keyword">&lt;input</span> type=<span class="string">"reset"</span> value=<span class="string">"Reset"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;/td&gt;&lt;/tr&gt;</span>
+
+<span class="keyword">&lt;/table&gt;&lt;/form&gt;&lt;/body&gt;&lt;/html&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💡 Key Points to Remember</div>
+      <div class="tips">
+        <div class="tip"><code>action=""</code> = form submits to itself (same PHP+HTML file does everything)</div>
+        <div class="tip"><code>isset($_POST['submit'])</code> = detects the form was submitted (button name must match)</div>
+        <div class="tip">Show old value back with <code>value="&lt;?php echo $name; ?&gt;"</code> so user doesn't retype everything</div>
+        <div class="tip"><code>preg_match("/^[a-zA-Z ]*$/", $str)</code> = only letters/spaces allowed | <code>/^[0-9]*$/</code> = only numbers</div>
+        <div class="tip"><code>trim($str)</code> removes spaces from start and end of a string</div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ═══════════════════════════════ EXP 4 ═══════════════════════════════ -->
+  <section id="exp4">
+    <div class="exp-header" style="background: linear-gradient(135deg,#d97706,#f59e0b)">
+      <h2>⚡ Exp 4 — Electricity Bill</h2>
+      <p>HTML form takes meter readings. PHP calculates units consumed and applies tariff slabs.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Tariff Slabs (memorize this)</div>
+      <table>
+        <tr><th>Units Consumed</th><th>Rate</th><th>Formula</th></tr>
+        <tr><td>Less than 100</td><td>Rs. 3 per unit</td><td>units × 3</td></tr>
+        <tr><td>100 to 200</td><td>Rs. 4 per unit</td><td>units × 4</td></tr>
+        <tr><td>200 to 300</td><td>Rs. 5 per unit</td><td>units × 5</td></tr>
+        <tr><td>More than 300</td><td>Rs. 6 per unit</td><td>units × 6</td></tr>
+      </table>
+      <div class="highlight amber" style="margin-top:10px"><strong>Units = Present Reading − Previous Reading</strong></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Ebill.html — the form (sends data via GET)</div>
+      <pre><span class="keyword">&lt;html&gt;&lt;head&gt;&lt;title&gt;</span>Electricity Bill<span class="keyword">&lt;/title&gt;</span>
+<span class="keyword">&lt;style&gt;</span>
+  tr:nth-child(even) { background-color: #f2f292 }
+  th { background-color: #FCAF50; color: white; }
+  th, td { padding: 12px; }
+<span class="keyword">&lt;/style&gt;</span>
+<span class="keyword">&lt;/head&gt;&lt;body&gt;</span>
+
+<span class="comment">&lt;!-- action="Ebill.php" sends data to Ebill.php --&gt;</span>
+<span class="comment">&lt;!-- method="get" puts data in URL --&gt;</span>
+<span class="keyword">&lt;form</span> action=<span class="string">"Ebill.php"</span> method=<span class="string">"get"</span><span class="keyword">&gt;</span>
+<span class="keyword">&lt;table&gt;</span>
+  <span class="keyword">&lt;tr&gt;&lt;td&gt;</span>Consumer Number<span class="keyword">&lt;/td&gt;</span>
+      <span class="keyword">&lt;td&gt;&lt;input</span> type=<span class="string">"text"</span> name=<span class="string">"consumer_number"</span><span class="keyword">&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+
+  <span class="keyword">&lt;tr&gt;&lt;td&gt;</span>Customer Name<span class="keyword">&lt;/td&gt;</span>
+      <span class="keyword">&lt;td&gt;&lt;input</span> type=<span class="string">"text"</span> name=<span class="string">"consumer_name"</span><span class="keyword">&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+
+  <span class="keyword">&lt;tr&gt;&lt;td&gt;</span>Previous Reading<span class="keyword">&lt;/td&gt;</span>
+      <span class="keyword">&lt;td&gt;&lt;input</span> type=<span class="string">"text"</span> name=<span class="string">"previous_reading"</span><span class="keyword">&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+
+  <span class="keyword">&lt;tr&gt;&lt;td&gt;</span>Present Reading<span class="keyword">&lt;/td&gt;</span>
+      <span class="keyword">&lt;td&gt;&lt;input</span> type=<span class="string">"text"</span> name=<span class="string">"present_reading"</span><span class="keyword">&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+
+  <span class="keyword">&lt;tr&gt;&lt;td</span> colspan=<span class="string">"2"</span><span class="keyword">&gt;&lt;input</span> type=<span class="string">"submit"</span> value=<span class="string">"Calculate"</span><span class="keyword">&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="keyword">&lt;/table&gt;&lt;/form&gt;&lt;/body&gt;&lt;/html&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Ebill.php — does the calculation</div>
+      <pre><span class="keyword">&lt;?php</span>
+<span class="comment">// Read data from URL (GET method)</span>
+$consumer_number  = $_GET[<span class="string">"consumer_number"</span>];
+$consumer_name    = $_GET[<span class="string">"consumer_name"</span>];
+$previous_reading = $_GET[<span class="string">"previous_reading"</span>];
+$present_reading  = $_GET[<span class="string">"present_reading"</span>];
+
+<span class="comment">// Calculate units used</span>
+$unit = $present_reading - $previous_reading;
+
+<span class="comment">// Apply correct tariff slab</span>
+<span class="keyword">if</span> ($unit &lt; 100) {
+  $amt = $unit * 3;
+} <span class="keyword">else if</span> ($unit &lt;= 200) {
+  $amt = $unit * 4;
+} <span class="keyword">else if</span> ($unit &lt;= 300) {
+  $amt = $unit * 5;
+} <span class="keyword">else</span> {
+  $amt = $unit * 6;
+}
+
+<span class="comment">// Print the result as a table</span>
+echo <span class="string">'&lt;table border="1"&gt;'</span>;
+echo <span class="string">"&lt;tr&gt;&lt;td&gt;Consumer Number&lt;/td&gt;&lt;td&gt;$consumer_number&lt;/td&gt;&lt;/tr&gt;"</span>;
+echo <span class="string">"&lt;tr&gt;&lt;td&gt;Customer Name&lt;/td&gt;&lt;td&gt;$consumer_name&lt;/td&gt;&lt;/tr&gt;"</span>;
+echo <span class="string">"&lt;tr&gt;&lt;td&gt;Previous Reading&lt;/td&gt;&lt;td&gt;$previous_reading&lt;/td&gt;&lt;/tr&gt;"</span>;
+echo <span class="string">"&lt;tr&gt;&lt;td&gt;Present Reading&lt;/td&gt;&lt;td&gt;$present_reading&lt;/td&gt;&lt;/tr&gt;"</span>;
+echo <span class="string">"&lt;tr&gt;&lt;td&gt;Units Consumed&lt;/td&gt;&lt;td&gt;$unit&lt;/td&gt;&lt;/tr&gt;"</span>;
+echo <span class="string">"&lt;tr&gt;&lt;td&gt;Amount (Rs.)&lt;/td&gt;&lt;td&gt;$amt&lt;/td&gt;&lt;/tr&gt;"</span>;
+echo <span class="string">'&lt;/table&gt;'</span>;
+<span class="keyword">?&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💡 Key Points to Remember</div>
+      <div class="tips">
+        <div class="tip">Two separate files: <code>Ebill.html</code> (form) and <code>Ebill.php</code> (calculator)</div>
+        <div class="tip">Method is GET — data goes in the URL. PHP reads it with <code>$_GET['fieldname']</code></div>
+        <div class="tip">Units = present − previous. Then use if/else if chain for the right rate</div>
+        <div class="tip">You can use variables directly inside double-quoted echo strings: <code>echo "Value: $amt";</code></div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ═══════════════════════════════ EXP 5 ═══════════════════════════════ -->
+  <section id="exp5">
+    <div class="exp-header" style="background: linear-gradient(135deg,#059669,#10b981)">
+      <h2>🔐 Exp 5 — Session Handling</h2>
+      <p>Count how many times a user has visited the page in one session using PHP sessions.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🧠 What is a Session?</div>
+      <p style="font-size:14px">When you visit a website, the server needs to remember who you are across multiple page loads. It does this with a <strong>session</strong> — a temporary storage area on the server linked to your browser. It's like the server giving you a wristband at a theme park — every time you come back, it knows it's you.</p>
+      <div class="highlight green">Session data is stored on the <strong>SERVER</strong>, not the browser. It disappears when you close the browser.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 session.php — the full program</div>
+      <pre><span class="keyword">&lt;?php</span>
+<span class="comment">// MUST be the VERY FIRST line — before any HTML or spaces</span>
+<span class="fn">session_start</span>();
+
+<span class="comment">// Check if 'view' session variable already exists</span>
+<span class="keyword">if</span> (<span class="fn">isset</span>($_SESSION[<span class="string">'view'</span>])) {
+  $_SESSION[<span class="string">'view'</span>] = $_SESSION[<span class="string">'view'</span>] + 1;  <span class="comment">// increment</span>
+} <span class="keyword">else</span> {
+  $_SESSION[<span class="string">'view'</span>] = 1;  <span class="comment">// first visit, start at 1</span>
+}
+<span class="keyword">?&gt;</span>
+
+<span class="keyword">&lt;html&gt;</span>
+<span class="keyword">&lt;head&gt;&lt;title&gt;</span>Session Counter<span class="keyword">&lt;/title&gt;&lt;/head&gt;</span>
+<span class="keyword">&lt;body&gt;</span>
+  <span class="keyword">&lt;h2&gt;</span>Page Views This Session:
+    <span class="keyword">&lt;?php</span> echo $_SESSION[<span class="string">'view'</span>]; <span class="keyword">?&gt;</span>
+  <span class="keyword">&lt;/h2&gt;</span>
+<span class="keyword">&lt;/body&gt;</span>
+<span class="keyword">&lt;/html&gt;</span>
+
+<span class="comment">&lt;!-- Shorthand version your lab file uses (same logic, one line): --&gt;
+&lt;?php
+// If 'count' exists → increment it, else set to 1
+isset($_SESSION['count']) ? $_SESSION['count']++ : $_SESSION['count'] = 1;
+?&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💡 Key Points to Remember</div>
+      <div class="tips">
+        <div class="tip"><code>session_start()</code> MUST be the very first thing — before <code>&lt;html&gt;</code>, before any echo, before everything</div>
+        <div class="tip">Use <code>isset($_SESSION['key'])</code> before reading a session variable to avoid "undefined variable" error on first visit</div>
+        <div class="tip">Session data is temporary — deleted when the browser is closed</div>
+        <div class="tip">The ternary shorthand: <code>condition ? do_if_true : do_if_false</code></div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ═══════════════════════════════ EXP 6 ═══════════════════════════════ -->
+  <section id="exp6">
+    <div class="exp-header" style="background: linear-gradient(135deg,#7c3aed,#8b5cf6)">
+      <h2>📁 Exp 6 — File Operations</h2>
+      <p>Read, write, and copy files using PHP file handling functions.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📂 File Modes Cheat Sheet</div>
+      <table>
+        <tr><th>Mode</th><th>Meaning</th><th>Creates file if missing?</th><th>Clears existing content?</th></tr>
+        <tr><td><code>"r"</code></td><td>Read only</td><td>No</td><td>No</td></tr>
+        <tr><td><code>"w"</code></td><td>Write only</td><td>Yes ✅</td><td>Yes ⚠️</td></tr>
+        <tr><td><code>"a"</code></td><td>Append (write at end)</td><td>Yes ✅</td><td>No (adds to end)</td></tr>
+        <tr><td><code>"r+"</code></td><td>Read + Write</td><td>No</td><td>No</td></tr>
+        <tr><td><code>"w+"</code></td><td>Read + Write</td><td>Yes ✅</td><td>Yes ⚠️</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 filepgm.php — full program with explanations</div>
+      <pre><span class="keyword">&lt;?php</span>
+
+<span class="comment">// ── READ ENTIRE FILE AT ONCE ──</span>
+$file = <span class="fn">fopen</span>(<span class="string">"sample.txt"</span>, <span class="string">"r"</span>) or <span class="fn">exit</span>(<span class="string">"Cannot open!"</span>);
+<span class="fn">fread</span>($file, <span class="fn">filesize</span>(<span class="string">"sample.txt"</span>));  <span class="comment">// read ALL bytes</span>
+<span class="fn">fclose</span>($file);                           <span class="comment">// always close!</span>
+
+<span class="comment">// ── READ FIRST LINE ONLY ──</span>
+$file = <span class="fn">fopen</span>(<span class="string">"sample.txt"</span>, <span class="string">"r"</span>);
+echo <span class="fn">fgets</span>($file);   <span class="comment">// reads ONE line</span>
+<span class="fn">fclose</span>($file);
+
+<span class="comment">// ── READ CHARACTER BY CHARACTER ──</span>
+$file = <span class="fn">fopen</span>(<span class="string">"sample.txt"</span>, <span class="string">"r"</span>);
+<span class="keyword">while</span> (!<span class="fn">feof</span>($file)) {    <span class="comment">// loop until end of file</span>
+  echo <span class="fn">fgetc</span>($file);      <span class="comment">// read ONE character</span>
+}
+<span class="fn">fclose</span>($file);
+
+<span class="comment">// ── WRITE TO A NEW FILE ──</span>
+$file = <span class="fn">fopen</span>(<span class="string">"sampl2.txt"</span>, <span class="string">"w"</span>);        <span class="comment">// "w" = write mode</span>
+<span class="fn">fwrite</span>($file, <span class="string">"Hello World. Testing!"</span>);  <span class="comment">// write text</span>
+<span class="fn">fclose</span>($file);
+
+<span class="comment">// ── COPY FILE ──</span>
+<span class="fn">copy</span>(<span class="string">"sampl2.txt"</span>, <span class="string">"sampl3.txt"</span>);  <span class="comment">// copies src → dest</span>
+
+<span class="comment">// ── READ THE COPIED FILE ──</span>
+$file = <span class="fn">fopen</span>(<span class="string">"sampl3.txt"</span>, <span class="string">"r"</span>);
+echo <span class="fn">fgets</span>($file);
+<span class="fn">fclose</span>($file);
+
+<span class="keyword">?&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔧 All File Functions — Quick Reference</div>
+      <table>
+        <tr><th>Function</th><th>What it does</th></tr>
+        <tr><td><code>fopen("file","mode")</code></td><td>Opens a file — returns a file handle</td></tr>
+        <tr><td><code>fclose($file)</code></td><td>Closes the file — always do this!</td></tr>
+        <tr><td><code>fread($file, $size)</code></td><td>Reads $size bytes. Use <code>filesize("name")</code> for whole file</td></tr>
+        <tr><td><code>fgets($file)</code></td><td>Reads ONE line</td></tr>
+        <tr><td><code>fgetc($file)</code></td><td>Reads ONE character</td></tr>
+        <tr><td><code>feof($file)</code></td><td>True when end of file is reached</td></tr>
+        <tr><td><code>fwrite($file, $text)</code></td><td>Writes text to the file</td></tr>
+        <tr><td><code>copy("src","dest")</code></td><td>Copies a file</td></tr>
+        <tr><td><code>filesize("name")</code></td><td>Returns file size in bytes</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💡 Key Points to Remember</div>
+      <div class="tips">
+        <div class="tip">Always <code>fclose()</code> after <code>fopen()</code> — like closing a drawer you opened</div>
+        <div class="tip"><code>fgets()</code> = one line | <code>fgetc()</code> = one character | <code>fread()</code> = many bytes</div>
+        <div class="tip">Use <code>while (!feof($file))</code> to loop through a file to the end</div>
+        <div class="tip">Mode <code>"w"</code> ERASES the file first! Use <code>"a"</code> to ADD to end without deleting</div>
+        <div class="tip"><code>copy("from", "to")</code> — that's all it takes to copy a file</div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ═══════════════════════════════ EXP 7 ═══════════════════════════════ -->
+  <section id="exp7">
+    <div class="exp-header" style="background: linear-gradient(135deg,#dc2626,#ef4444)">
+      <h2>👨‍💼 Exp 7 — Employee Details (HTML + File Storage)</h2>
+      <p>HTML form → PHP saves employee salary to a text file → another PHP file reads and displays it.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🗂️ Files in this experiment</div>
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Menu.html</strong> — Just links to the other two pages</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>EnterDetails.html</strong> — Form to input employee data</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Employee.php</strong> — Saves the submitted data to <code>emp.txt</code></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>EmpDetails.php</strong> — Reads <code>emp.txt</code> and displays salary table</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Employee.php — saves form data to file</div>
+      <pre><span class="keyword">&lt;?php</span>
+<span class="comment">// Read data sent from the form (GET method)</span>
+$name = $_GET[<span class="string">"Name"</span>];
+$bp   = $_GET[<span class="string">"BP"</span>];   <span class="comment">// Basic Pay</span>
+$da   = $_GET[<span class="string">"DA"</span>];   <span class="comment">// DA percentage</span>
+$hra  = $_GET[<span class="string">"HRA"</span>];  <span class="comment">// HRA percentage</span>
+
+<span class="comment">// Open file in write mode (creates if not exists)</span>
+$file = <span class="fn">fopen</span>(<span class="string">"emp.txt"</span>, <span class="string">"w+"</span>) or <span class="fn">die</span>(<span class="string">"File failed"</span>);
+
+<span class="comment">// Write all values separated by &lt;=&gt; as a separator</span>
+<span class="fn">fwrite</span>($file, $name . <span class="string">"&lt;=&gt;"</span> . $bp . <span class="string">"&lt;=&gt;"</span> . $da . <span class="string">"&lt;=&gt;"</span> . $hra);
+
+echo <span class="string">"File Created Successfully"</span>;
+<span class="keyword">?&gt;</span>
+<span class="keyword">&lt;a</span> href=<span class="string">"Menu.html"</span><span class="keyword">&gt;</span>Go back to menu<span class="keyword">&lt;/a&gt;</span>
+
+<span class="comment">&lt;!-- emp.txt will contain something like:
+     John&lt;=&gt;50000&lt;=&gt;40&lt;=&gt;20   --&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 EmpDetails.php — reads file and shows salary</div>
+      <pre><span class="keyword">&lt;?php</span>
+<span class="comment">// Open emp.txt, read first line, split by &lt;=&gt; into an array</span>
+$emp = <span class="fn">explode</span>(<span class="string">"&lt;=&gt;"</span>, <span class="fn">fgets</span>(<span class="fn">fopen</span>(<span class="string">"emp.txt"</span>, <span class="string">"r"</span>)));
+
+<span class="comment">// Now $emp is an array:
+// $emp[0] = name
+// $emp[1] = basic pay
+// $emp[2] = DA percentage
+// $emp[3] = HRA percentage</span>
+
+<span class="comment">// Total Pay formula: Basic + (Basic × DA%) + (Basic × HRA%)</span>
+$total = ($emp[1] * $emp[2] / 100) + ($emp[1] * $emp[3] / 100) + $emp[1];
+<span class="keyword">?&gt;</span>
+
+<span class="keyword">&lt;table</span> border=<span class="string">"1"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;tr&gt;&lt;td&gt;</span>Name<span class="keyword">&lt;/td&gt;&lt;td&gt;&lt;?php</span> echo $emp[0]; <span class="keyword">?&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+  <span class="keyword">&lt;tr&gt;&lt;td&gt;</span>Basic Pay<span class="keyword">&lt;/td&gt;&lt;td&gt;&lt;?php</span> echo $emp[1]; <span class="keyword">?&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+  <span class="keyword">&lt;tr&gt;&lt;td&gt;</span>DA (%)<span class="keyword">&lt;/td&gt;&lt;td&gt;&lt;?php</span> echo $emp[2]; <span class="keyword">?&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+  <span class="keyword">&lt;tr&gt;&lt;td&gt;</span>HRA (%)<span class="keyword">&lt;/td&gt;&lt;td&gt;&lt;?php</span> echo $emp[3]; <span class="keyword">?&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+  <span class="keyword">&lt;tr&gt;&lt;td&gt;</span>Total Pay<span class="keyword">&lt;/td&gt;&lt;td&gt;&lt;?php</span> echo $total; <span class="keyword">?&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="keyword">&lt;/table&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💡 Key Points to Remember</div>
+      <div class="tips">
+        <div class="tip"><code>explode("separator", "string")</code> splits a string into an array — opposite of <code>implode()</code></div>
+        <div class="tip">Data is stored as <code>Name&lt;=&gt;BP&lt;=&gt;DA&lt;=&gt;HRA</code> — the <code>&lt;=&gt;</code> is just a custom separator so we can split it back later</div>
+        <div class="tip">Total = Basic Pay + (BP × DA / 100) + (BP × HRA / 100)</div>
+        <div class="tip">Array index starts at 0: <code>$emp[0]</code>=name, <code>$emp[1]</code>=BP, <code>$emp[2]</code>=DA, <code>$emp[3]</code>=HRA</div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ═══════════════════════════════ EXP 8 ═══════════════════════════════ -->
+  <section id="exp8">
+    <div class="exp-header" style="background: linear-gradient(135deg,#0284c7,#0ea5e9)">
+      <h2>🗄️ Exp 8 — PHP + MySQL</h2>
+      <p>Connect PHP to a MySQL database, insert employee data, and search/display records.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🧠 What is MySQL?</div>
+      <p style="font-size:14px">MySQL is a database — like Excel but for servers. Data is stored in <strong>tables</strong> with <strong>rows</strong> and <strong>columns</strong>. PHP connects to MySQL and runs <strong>SQL queries</strong> to insert or read data.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔗 The Connection Flow — always in this order</div>
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>mysqli_connect()</strong> — connect to the MySQL server</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>mysqli_select_db()</strong> — choose which database to use</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>mysqli_query()</strong> — run a SQL query (SELECT/INSERT)</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>mysqli_fetch_assoc()</strong> — get one row from the result</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-content"><strong>mysqli_close()</strong> — close the connection when done</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 dbconnect.php — reusable connection file</div>
+      <pre><span class="keyword">&lt;?php</span>
+<span class="comment">// Connect to MySQL server
+// Arguments: host, username, password</span>
+$con = <span class="fn">mysqli_connect</span>(<span class="string">"localhost"</span>, <span class="string">"root"</span>, <span class="string">""</span>);
+
+<span class="keyword">if</span> ($con) {
+  <span class="comment">// echo "Connected successfully"; (commented out in lab)</span>
+} <span class="keyword">else</span> {
+  <span class="fn">die</span>(<span class="string">"Couldn't connect"</span>);  <span class="comment">// stop everything if failed</span>
+}
+
+<span class="comment">// Select the database named "employee"</span>
+$db = <span class="fn">mysqli_select_db</span>($con, <span class="string">"employee"</span>);
+
+<span class="keyword">if</span> (!$db) {
+  <span class="fn">die</span>(<span class="string">"Couldn't select database"</span>);
+}
+<span class="keyword">?&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Search employee and display (main logic)</div>
+      <pre><span class="keyword">&lt;?php</span>
+include(<span class="string">"dbconnect.php"</span>);  <span class="comment">// reuse connection from other file</span>
+
+$name = $desig = $salary = <span class="string">""</span>;
+
+<span class="keyword">if</span> (<span class="fn">isset</span>($_POST[<span class="string">'submit'</span>])) {
+  $name = $_POST[<span class="string">'name'</span>];
+
+  <span class="comment">// Run a SELECT query — find employee by name</span>
+  $result = <span class="fn">mysqli_query</span>($con,
+    <span class="string">"SELECT * FROM emp WHERE name='$name'"</span>
+  );
+
+  <span class="comment">// Fetch one row as associative array (column name = key)</span>
+  $row    = <span class="fn">mysqli_fetch_assoc</span>($result);
+
+  $desig  = $row[<span class="string">'designation'</span>];
+  $salary = $row[<span class="string">'salary'</span>];
+}
+<span class="keyword">?&gt;</span>
+
+<span class="keyword">&lt;form</span> method=<span class="string">"post"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;input</span> type=<span class="string">"text"</span> name=<span class="string">"name"</span> placeholder=<span class="string">"Enter employee name"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;input</span> type=<span class="string">"submit"</span> name=<span class="string">"submit"</span><span class="keyword">&gt;</span>
+<span class="keyword">&lt;/form&gt;</span>
+
+<span class="keyword">&lt;p&gt;</span>Name: <span class="keyword">&lt;?php</span> echo $name; <span class="keyword">?&gt;&lt;/p&gt;</span>
+<span class="keyword">&lt;p&gt;</span>Designation: <span class="keyword">&lt;?php</span> echo $desig; <span class="keyword">?&gt;&lt;/p&gt;</span>
+<span class="keyword">&lt;p&gt;</span>Salary: <span class="keyword">&lt;?php</span> echo $salary; <span class="keyword">?&gt;&lt;/p&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🗃️ SQL Basics (just what you need)</div>
+      <table>
+        <tr><th>SQL Query</th><th>What it does</th></tr>
+        <tr><td><code>SELECT * FROM emp</code></td><td>Get ALL columns from table 'emp'</td></tr>
+        <tr><td><code>SELECT * FROM emp WHERE name='John'</code></td><td>Get rows where name is John</td></tr>
+        <tr><td><code>INSERT INTO emp VALUES('John','Dev',50000)</code></td><td>Add a new row</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔧 mysqli Functions — Quick Reference</div>
+      <table>
+        <tr><th>Function</th><th>What it does</th></tr>
+        <tr><td><code>mysqli_connect(host,user,pass)</code></td><td>Connects to MySQL server</td></tr>
+        <tr><td><code>mysqli_select_db($con, $db)</code></td><td>Selects a database</td></tr>
+        <tr><td><code>mysqli_query($con, $sql)</code></td><td>Runs a SQL query</td></tr>
+        <tr><td><code>mysqli_fetch_assoc($result)</code></td><td>Gets one row as array — use column names as keys</td></tr>
+        <tr><td><code>mysqli_fetch_array($result)</code></td><td>Gets one row — use either column name or index number</td></tr>
+        <tr><td><code>mysqli_close($con)</code></td><td>Closes connection</td></tr>
+        <tr><td><code>die("message")</code></td><td>Stop execution and show message (used when connection fails)</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💡 Key Points to Remember</div>
+      <div class="tips">
+        <div class="tip">Order is always: connect → select_db → query → fetch → close</div>
+        <div class="tip"><code>mysqli_fetch_assoc()</code> returns <code>$row['column_name']</code> — use the actual column name from the table</div>
+        <div class="tip"><code>include("dbconnect.php")</code> pastes that file's code — so you don't repeat the connection in every file</div>
+        <div class="tip"><code>die()</code> stops everything and prints the message — use it when critical things fail (like DB connection)</div>
+        <div class="tip">MySQL runs on <code>localhost</code>, username is <code>root</code>, password is <code>""</code> (empty) in a local XAMPP/WAMP setup</div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- QUICK CHEATSHEET -->
+  <section>
+    <div class="section-title">⚡ Ultimate Cheat Sheet — Everything in One Place</div>
+    <div class="card">
+      <table>
+        <tr><th>Thing</th><th>Code</th><th>Used in</th></tr>
+        <tr><td>Read POST data</td><td><code>$_POST['fieldname']</code></td><td>Exp 3, 5, 8</td></tr>
+        <tr><td>Read GET data</td><td><code>$_GET['fieldname']</code></td><td>Exp 4, 7</td></tr>
+        <tr><td>Check if submitted</td><td><code>isset($_POST['submit'])</code></td><td>Exp 3, 8</td></tr>
+        <tr><td>Check if blank</td><td><code>empty($_POST['field'])</code></td><td>Exp 3</td></tr>
+        <tr><td>Letters only check</td><td><code>preg_match("/^[a-zA-Z ]*$/", $str)</code></td><td>Exp 3</td></tr>
+        <tr><td>Numbers only check</td><td><code>preg_match("/^[0-9]*$/", $str)</code></td><td>Exp 3</td></tr>
+        <tr><td>Start session</td><td><code>session_start();</code> (must be first)</td><td>Exp 5</td></tr>
+        <tr><td>Store in session</td><td><code>$_SESSION['key'] = value;</code></td><td>Exp 5</td></tr>
+        <tr><td>Open file</td><td><code>fopen("file.txt", "r")</code></td><td>Exp 6, 7</td></tr>
+        <tr><td>Read whole file</td><td><code>fread($file, filesize("file.txt"))</code></td><td>Exp 6</td></tr>
+        <tr><td>Read one line</td><td><code>fgets($file)</code></td><td>Exp 6, 7</td></tr>
+        <tr><td>Read one char</td><td><code>fgetc($file)</code></td><td>Exp 6</td></tr>
+        <tr><td>Write to file</td><td><code>fwrite($file, "text")</code></td><td>Exp 6, 7</td></tr>
+        <tr><td>Copy file</td><td><code>copy("from.txt", "to.txt")</code></td><td>Exp 6</td></tr>
+        <tr><td>Split string</td><td><code>explode("<=>", $string)</code></td><td>Exp 7</td></tr>
+        <tr><td>DB connect</td><td><code>mysqli_connect("localhost","root","")</code></td><td>Exp 8</td></tr>
+        <tr><td>Select DB</td><td><code>mysqli_select_db($con, "dbname")</code></td><td>Exp 8</td></tr>
+        <tr><td>Run SQL query</td><td><code>mysqli_query($con, "SELECT * FROM table")</code></td><td>Exp 8</td></tr>
+        <tr><td>Get one row</td><td><code>mysqli_fetch_assoc($result)</code></td><td>Exp 8</td></tr>
+        <tr><td>Include file</td><td><code>include("dbconnect.php")</code></td><td>Exp 8</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <div style="text-align:center;color:#94a3b8;font-size:13px;padding:20px 0">
+    Good luck in your exam! 🍀 — Open this file in any browser, no installation needed.
+  </div>
+
+</div>
+</body>
+</html>
